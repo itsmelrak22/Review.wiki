@@ -15,8 +15,11 @@ Welcome to the Review wiki!
 >  * FACTORY PATTERN
 > > - provides a way to create objects without specifying the exact class of object that will be created.
 > > - example is if you need a class for different types of vehicles, you will just need one class e.g. VehicleFactory, and an interface that will be implemented in VehicleFactory, the interface will be the mediator on the different vehicles you wanted to create. 
+> > - promotes the usage of creating common interface regadless of implementations.
 
-`interface Vehicle {
+
+```php
+interface Vehicle {
     public function getType(): string;
 }
 
@@ -60,4 +63,118 @@ $motorcycle = VehicleFactory::create('motorcycle');
 
 echo $car->getType(); // Output: Car
 echo $truck->getType(); // Output: Truck
-echo $motorcycle->getType(); // Output: Motorcycle` 
+echo $motorcycle->getType(); // Output: Motorcycle
+
+```
+
+>  * ABSTRACT FACTORY PATTERN
+> > - provides an interface for a family of related objects, without specifying the concrete class that will be instantiated.
+> > - example is you want to create a class that will define the different furniture like chairs, tables, and sofas. But this furniture should be divided or categorized into traditional, modern, and colonial furniture. this furniture will belong to appropriate categories using a common interface.
+
+
+```php
+interface FurnitureFactory {
+    public function createChair(): Chair;
+    public function createTable(): Table;
+    public function createSofa(): Sofa;
+}
+
+interface Chair {
+    public function sit(): string;
+}
+
+interface Table {
+    public function put(): string;
+}
+
+interface Sofa {
+    public function lieDown(): string;
+}
+
+class ModernFurnitureFactory implements FurnitureFactory {
+    public function createChair(): Chair {
+        return new ModernChair();
+    }
+
+    public function createTable(): Table {
+        return new ModernTable();
+    }
+
+    public function createSofa(): Sofa {
+        return new ModernSofa();
+    }
+}
+
+class TraditionalFurnitureFactory implements FurnitureFactory {
+    public function createChair(): Chair {
+        return new TraditionalChair();
+    }
+
+    public function createTable(): Table {
+        return new TraditionalTable();
+    }
+
+    public function createSofa(): Sofa {
+        return new TraditionalSofa();
+    }
+}
+
+class ModernChair implements Chair {
+    public function sit(): string {
+        return 'Sitting on a modern chair';
+    }
+}
+
+class ModernTable implements Table {
+    public function put(): string {
+        return 'Putting things on a modern table';
+    }
+}
+
+class ModernSofa implements Sofa {
+    public function lieDown(): string {
+        return 'Lying down on a modern sofa';
+    }
+}
+
+class TraditionalChair implements Chair {
+    public function sit(): string {
+        return 'Sitting on a traditional chair';
+    }
+}
+
+class TraditionalTable implements Table {
+    public function put(): string {
+        return 'Putting things on a traditional table';
+    }
+}
+
+class TraditionalSofa implements Sofa {
+    public function lieDown(): string {
+        return 'Lying down on a traditional sofa';
+    }
+}
+
+// Usage:
+$modernFactory = new ModernFurnitureFactory();
+$traditionalFactory = new TraditionalFurnitureFactory();
+
+$modernChair = $modernFactory->createChair();
+$modernTable = $modernFactory->createTable();
+$modernSofa = $modernFactory->createSofa();
+
+$traditionalChair = $traditionalFactory->createChair();
+$traditionalTable = $traditionalFactory->createTable();
+$traditionalSofa = $traditionalFactory->createSofa();
+
+echo $modernChair->sit(); // Output: Sitting on a modern chair
+echo $modernTable->put(); // Output: Putting things on a modern table
+echo $modernSofa->lieDown(); // Output: Lying down on a modern sofa
+
+echo $traditionalChair->sit(); // Output: Sitting on a traditional chair
+echo $traditionalTable->put(); // Output: Putting things on a traditional table
+echo $traditionalSofa->lieDown(); // Output: Lying down on a traditional sofa
+
+```
+
+
