@@ -6,13 +6,13 @@ Welcome to the Review wiki!
 > - software dev can improve the design and implementation of software systems for flexibility, efficiency, and easier of maintenance.
 
 ###  Examples
->  * SINGLETON PATTERN
+>  ## SINGLETON PATTERN
 > >  - only one instance of a class is created and provides a global point of access to the instance.
 > >  - class that needs to be instantiated once throughout the entire program.
 > >  - example is a Logger class that records the logs in the system, the class should be instantiated once, or the system doesn't need multiple instances of this class.
 > >  - is a way to ensure that only one instance of a particular class is created and that it can be accessed globally.
 
->  * FACTORY PATTERN
+>  ## FACTORY PATTERN
 > > - provides a way to create objects without specifying the exact class of object that will be created.
 > > - example is if you need a class for different types of vehicles, you will just need one class e.g. VehicleFactory, and an interface that will be implemented in VehicleFactory, the interface will be the mediator on the different vehicles you wanted to create. 
 > > - promotes the usage of creating common interface regadless of implementations.
@@ -67,7 +67,7 @@ echo $motorcycle->getType(); // Output: Motorcycle
 
 ```
 
->  * ABSTRACT FACTORY PATTERN
+>  ## ABSTRACT FACTORY PATTERN
 > > - provides an interface for a family of related objects, without specifying the concrete class that will be instantiated.
 > > - example is you want to create a class that will define the different furniture like chairs, tables, and sofas. But this furniture should be divided or categorized into traditional, modern, and colonial furniture. this furniture will belong to appropriate categories using a common interface.
 
@@ -178,7 +178,7 @@ echo $traditionalSofa->lieDown(); // Output: Lying down on a traditional sofa
 ```
 
 
->  * PROTOTYPE PATTERN
+>  ## PROTOTYPE PATTERN
 > > - involves creating new objects by cloning existing objects rather than creating them from scratch.
 > > - it is useful when creating new objects is complex, or when there are many different types of objects that have similar properties and methods. 
 > > - by using a prototype object as a starting point, it can avoid the cost and complexity of creating new objects from scratch everytime we need one.
@@ -320,7 +320,7 @@ echo "Cloned Rectangle Type: " . $clonedRectangle->getType(); // Output: Cloned 
 
 ```
 
->  * BUILDER PATTERN
+>  ## BUILDER PATTERN
 > > -  used to create complex objects by breaking down the construction process into smaller, simpler steps. 
 > > -  used to create complex objects by breaking down the construction process into smaller, simpler steps. 
 > > - to create a new object using the Builder Pattern, we first create an instance of the builder class, and then call its methods to set the properties of the object we want to create. We then call a build method on the builder class to create the object, which is returned to us.
@@ -428,7 +428,7 @@ $pizza = $pizzaMaker->makePizza();
 
 ```
 
->  * OBJECT POOL PATTERN
+>  ## OBJECT POOL PATTERN
 > > -  used to manage a pool of reusable objects.
 > > - basic idea is to create a pool of pre-initialized objects that can be reused multiple times, instead of creating and destroying new objects every time they are needed.
 > > - EXAMPLE is if we have an interface called Connection that defines methods for querying a database and closing the connection. We also have a concrete implementation of the Connection interface called MySqlConnection, which represents a connection to a MySQL database.
