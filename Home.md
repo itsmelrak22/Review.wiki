@@ -318,5 +318,223 @@ echo "Cloned Circle Type: " . $clonedCircle->getType(); // Output: Cloned Circle
 $clonedRectangle = ShapeCache::getShape('2');
 echo "Cloned Rectangle Type: " . $clonedRectangle->getType(); // Output: Cloned Rectangle Type: Rectangle
 
+```
+
+>  * BUILDER PATTERN
+> > -  used to create complex objects by breaking down the construction process into smaller, simpler steps. 
+> > -  used to create complex objects by breaking down the construction process into smaller, simpler steps. 
+> > - to create a new object using the Builder Pattern, we first create an instance of the builder class, and then call its methods to set the properties of the object we want to create. We then call a build method on the builder class to create the object, which is returned to us.
+> > - can help simplify object creation and improve code readability and maintainability by breaking down the construction process into smaller, simpler steps.
+
+```php
+
+class Pizza
+{
+    private $size;
+    private $cheese;
+    private $pepperoni;
+    private $mushrooms;
+
+    public function setSize($size)
+    {
+        $this->size = $size;
+    }
+
+    public function setCheese($cheese)
+    {
+        $this->cheese = $cheese;
+    }
+
+    public function setPepperoni($pepperoni)
+    {
+        $this->pepperoni = $pepperoni;
+    }
+
+    public function setMushrooms($mushrooms)
+    {
+        $this->mushrooms = $mushrooms;
+    }
+}
+
+interface PizzaBuilder
+{
+    public function setSize();
+    public function setCheese();
+    public function setPepperoni();
+    public function setMushrooms();
+    public function build();
+}
+
+class VeggiePizzaBuilder implements PizzaBuilder
+{
+    private $pizza;
+
+    public function __construct()
+    {
+        $this->pizza = new Pizza();
+    }
+
+    public function setSize()
+    {
+        $this->pizza->setSize('medium');
+    }
+
+    public function setCheese()
+    {
+        $this->pizza->setCheese(true);
+    }
+
+    public function setPepperoni()
+    {
+        // Veggie pizzas don't have pepperoni
+    }
+
+    public function setMushrooms()
+    {
+        $this->pizza->setMushrooms(true);
+    }
+
+    public function build()
+    {
+        return $this->pizza;
+    }
+}
+
+class PizzaMaker
+{
+    private $builder;
+
+    public function __construct(PizzaBuilder $builder)
+    {
+        $this->builder = $builder;
+    }
+
+    public function makePizza()
+    {
+        $this->builder->setSize();
+        $this->builder->setCheese();
+        $this->builder->setPepperoni();
+        $this->builder->setMushrooms();
+
+        return $this->builder->build();
+    }
+}
+
+// Usage:
+$veggiePizzaBuilder = new VeggiePizzaBuilder();
+$pizzaMaker = new PizzaMaker($veggiePizzaBuilder);
+$pizza = $pizzaMaker->makePizza();
+
 
 ```
+
+>  * OBJECT POOL PATTERN
+> > -  used to manage a pool of reusable objects.
+> > - basic idea is to create a pool of pre-initialized objects that can be reused multiple times, instead of creating and destroying new objects every time they are needed.
+> > - EXAMPLE is if we have an interface called Connection that defines methods for querying a database and closing the connection. We also have a concrete implementation of the Connection interface called MySqlConnection, which represents a connection to a MySQL database.
+> > - We then have a ConnectionPool class that manages a pool of Connection objects. The getConnection method of the ConnectionPool class checks if there are any available connections in the pool. If there are, it returns one of them. If not, it creates a new MySqlConnection object and returns it.
+> > - The releaseConnection method of the ConnectionPool class adds a connection back to the pool when it is no longer needed.
+
+```php
+interface Connection
+{
+    public function query($sql);
+    public function close();
+}
+
+class MySqlConnection implements Connection
+{
+    private $host;
+    private $username;
+    private $password;
+    private $database;
+
+    public function __construct($host, $username, $password, $database)
+    {
+        $this->host = $host;
+        $this->username = $username;
+        $this->password = $password;
+        $this->database = $database;
+
+        // Connect to the database
+        // ...
+    }
+
+    public function query($sql)
+    {
+        // Execute the SQL query
+        // ...
+    }
+
+    public function close()
+    {
+        // Close the database connection
+        // ...
+    }
+}
+
+class ConnectionPool
+{
+    private $connections = [];
+    private $maxConnections;
+
+    public function __construct($maxConnections)
+    {
+        $this->maxConnections = $maxConnections;
+    }
+
+    public function getConnection()
+    {
+        if (!empty($this->connections)) {
+            // If there is an available connection in the pool, use it
+            return array_pop($this->connections);
+        }
+
+        if (count($this->connections) < $this->maxConnections) {
+            // If the pool is not yet full, create a new connection and use it
+            return $this->createConnection();
+        }
+
+        // If the pool is full and there are no available connections, throw an exception
+        throw new Exception('Connection pool is full');
+    }
+
+    public function releaseConnection(Connection $connection)
+    {
+        // Add the connection back to the pool
+        $this->connections[] = $connection;
+    }
+
+    private function createConnection()
+    {
+        return new MySqlConnection('localhost', 'username', 'password', 'database');
+    }
+}
+
+// Usage:
+$pool = new ConnectionPool(5);
+
+// Get a connection from the pool
+$connection1 = $pool->getConnection();
+
+// Use the connection to query the database
+$connection1->query('SELECT * FROM users');
+
+// Release the connection back to the pool
+$pool->releaseConnection($connection1);
+
+// Get another connection from the pool
+$connection2 = $pool->getConnection();
+
+// Use the connection to query the database
+$connection2->query('SELECT * FROM orders');
+
+// Release the connection back to the pool
+$pool->releaseConnection($connection2);
+
+
+```
+
+
+
+
