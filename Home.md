@@ -178,3 +178,145 @@ echo $traditionalSofa->lieDown(); // Output: Lying down on a traditional sofa
 ```
 
 
+>  * PROTOTYPE PATTERN
+> > - involves creating new objects by cloning existing objects rather than creating them from scratch.
+> > - it is useful when creating new objects is complex, or when there are many different types of objects that have similar properties and methods. 
+> > - by using a prototype object as a starting point, it can avoid the cost and complexity of creating new objects from scratch everytime we need one.
+
+```php
+
+abstract class Shape {
+    protected $id;
+    protected $type;
+
+    abstract public function draw();
+
+    public function getId() {
+        return $this->id;
+    }
+
+    public function getType() {
+        return $this->type;
+    }
+
+    public function setId($id) {
+        $this->id = $id;
+    }
+}
+
+class Circle extends Shape {
+    public function __construct() {
+        $this->type = 'Circle';
+    }
+
+    public function draw() {
+        echo "Drawing a circle";
+    }
+}
+
+class Rectangle extends Shape {
+    public function __construct() {
+        $this->type = 'Rectangle';
+    }
+
+    public function draw() {
+        echo "Drawing a rectangle";
+    }
+}
+
+class ShapeCache {
+    private static $shapeMap = [];
+
+    public static function getShape($shapeId) {
+        $cachedShape = self::$shapeMap[$shapeId];
+        return clone $cachedShape;
+    }
+
+    public static function loadCache() {
+        $circle = new Circle();
+        $circle->setId('1');
+        self::$shapeMap[$circle->getId()] = $circle;
+
+        $rectangle = new Rectangle();
+        $rectangle->setId('2');
+        self::$shapeMap[$rectangle->getId()] = $rectangle;
+    }
+}
+
+// Usage:
+ShapeCache::loadCache();
+
+$clonedCircle = ShapeCache::getShape('1');
+echo "Cloned Circle Type: " . $clonedCircle->getType(); // Output: Cloned Circle Type: Circle
+
+$clonedRectangle = ShapeCache::getShape('2');
+echo "Cloned Rectangle Type: " . $clonedRectangle->getType(); // Output: Cloned Rectangle Type: Rectangle
+abstract class Shape {
+    protected $id;
+    protected $type;
+
+    abstract public function draw();
+
+    public function getId() {
+        return $this->id;
+    }
+
+    public function getType() {
+        return $this->type;
+    }
+
+    public function setId($id) {
+        $this->id = $id;
+    }
+}
+
+class Circle extends Shape {
+    public function __construct() {
+        $this->type = 'Circle';
+    }
+
+    public function draw() {
+        echo "Drawing a circle";
+    }
+}
+
+class Rectangle extends Shape {
+    public function __construct() {
+        $this->type = 'Rectangle';
+    }
+
+    public function draw() {
+        echo "Drawing a rectangle";
+    }
+}
+
+class ShapeCache {
+    private static $shapeMap = [];
+
+    public static function getShape($shapeId) {
+        $cachedShape = self::$shapeMap[$shapeId];
+        return clone $cachedShape;
+    }
+
+    public static function loadCache() {
+        $circle = new Circle();
+        $circle->setId('1');
+        self::$shapeMap[$circle->getId()] = $circle;
+
+        $rectangle = new Rectangle();
+        $rectangle->setId('2');
+        self::$shapeMap[$rectangle->getId()] = $rectangle;
+    }
+}
+
+// Usage:
+ShapeCache::loadCache();
+
+$clonedCircle = ShapeCache::getShape('1');
+echo "Cloned Circle Type: " . $clonedCircle->getType(); // Output: Cloned Circle Type: Circle
+
+$clonedRectangle = ShapeCache::getShape('2');
+echo "Cloned Rectangle Type: " . $clonedRectangle->getType(); // Output: Cloned Rectangle Type: Rectangle
+
+
+```
