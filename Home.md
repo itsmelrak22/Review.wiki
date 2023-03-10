@@ -16,9 +16,7 @@ Welcome to the Review wiki!
 > > - provides a way to create objects without specifying the exact class of object that will be created.
 > > - example is if you need a class for different types of vehicles, you will just need one class e.g. VehicleFactory, and an interface that will be implemented in VehicleFactory, the interface will be the mediator on the different vehicles you wanted to create. 
 
-`
-
-interface Vehicle {
+`interface Vehicle {
     public function getType(): string;
 }
 
@@ -62,6 +60,4 @@ $motorcycle = VehicleFactory::create('motorcycle');
 
 echo $car->getType(); // Output: Car
 echo $truck->getType(); // Output: Truck
-echo $motorcycle->getType(); // Output: Motorcycle
-
-` 
+echo $motorcycle->getType(); // Output: Motorcycle` 
