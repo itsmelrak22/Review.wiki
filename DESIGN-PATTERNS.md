@@ -1,5 +1,5 @@
 Welcome to the Review wiki!
-# DESING PATTERNS
+# DESIGN PATTERNS
 ##  **CREATIONAL DESIGN PATTERNS**
 > - focus on the ways of creating, objects and used when taking decisions in the time of instantiation.
 > - to reduce complexities and increase clarities in an ordered manner.
