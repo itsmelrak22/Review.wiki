@@ -6,6 +6,16 @@ _ writing test cases before the actual feature or function is written. _
 ## [Example 1](https://github.com/Zubs/php-testing)
 
 ## Example 2
+![Car](https://user-images.githubusercontent.com/47414060/224594603-0f653018-312c-41f8-9b06-a3e0e8ad4f8e.png)
+
+![CarTest](https://user-images.githubusercontent.com/47414060/224594612-be82cbe4-6b56-4166-a27d-ef3f18852e98.png)
+
+![test-run](https://user-images.githubusercontent.com/47414060/224594622-4c3a98ac-f830-46c2-a7cf-bf8db6f129c0.png)
+
+
+
+
+## Example 3
 
 Let's say you want to create a class called Calculator that has a method called add which adds two numbers together. You can use TDD to ensure that the add method works as expected.
 
