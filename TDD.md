@@ -5,6 +5,10 @@ _ writing test cases before the actual feature or function is written. _
 
 ## [Example 1](https://github.com/Zubs/php-testing)
 
+### Basic Assertion methods that can be used on normal testing. 
+> * assertSame()
+> * assertSame()
+> * assertSame()
 ## Example 2
 ![Car](https://user-images.githubusercontent.com/47414060/224594603-0f653018-312c-41f8-9b06-a3e0e8ad4f8e.png)
 
