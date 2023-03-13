@@ -6,9 +6,13 @@ _ writing test cases before the actual feature or function is written. _
 ## [Example 1](https://github.com/Zubs/php-testing)
 
 ### Basic Assertion methods that can be used on normal testing. 
-> * assertSame()
-> * assertSame()
-> * assertSame()
+> * `assertSame(mixed $expected, mixed $actual[, string $message = ''])`
+> * `assertStringContainsStringIgnoringCase(string $needle, string $haystack[, string $message = ''])`
+> * `assertIsString($actual[, $message = ''])`
+> * `assertContains(mixed $needle, iterable $haystack[, string $message = ''])`
+> * `assertCount($expectedCount, $haystack[, string $message = ''])`
+> * `assertEmpty(mixed $actual[, string $message = ''])`
+
 ## Example 2
 ![Car](https://user-images.githubusercontent.com/47414060/224594603-0f653018-312c-41f8-9b06-a3e0e8ad4f8e.png)
 
@@ -21,9 +25,8 @@ _ writing test cases before the actual feature or function is written. _
 
 ## Example 3
 
-Let's say you want to create a class called Calculator that has a method called add which adds two numbers together. You can use TDD to ensure that the add method works as expected.
-
-First, create a file called CalculatorTest.php and include the PHPUnit testing framework. PHPUnit is a popular testing framework for PHP.
+Let's say you want to create a class called Calculator that has a method called add which adds two numbers together
+First, create a file called CalculatorTest.php and include the PHPUnit testing framework. 
 
 ```php
 <?php
